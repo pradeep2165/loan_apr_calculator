@@ -1,0 +1,216 @@
+/* Core styles for Loan Calculator */
+:root {
+    --radius: 12px;
+    --shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.08);
+    --bg: #f5f7fb;
+    --card-bg: #ffffff;
+    --accent: #2563eb;
+    --radius-sm: 8px;
+    --border: #d1d9e6;
+    --muted: #6b7280;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    color: #1f2d3d;
+}
+
+.loan-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.loan-input-summary {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.loan-card {
+    flex: 1;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    min-width: 280px;
+    box-sizing: border-box;
+}
+
+.loan-card h2 {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.loan-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.loan-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.loan-field label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.loan-field input {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.loan-summary-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.summary-item {
+    background: #f0f4fb;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.summary-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    background: var(--accent);
+}
+
+.loan-table-section {
+    margin-top: 32px;
+}
+
+.loan-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 16px;
+}
+
+.loan-filters .loan-field {
+    min-width: 160px;
+}
+
+.loan-filters button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    background: var(--accent);
+    color: #fff;
+}
+
+.loan-filters button.secondary {
+    background: #555;
+}
+
+.loan-chart-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.loan-chart,
+.loan-table {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+}
+
+.loan-chart h3,
+.loan-table h3 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+}
+
+.table-wrapper {
+    overflow: auto;
+    max-height: 420px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+th,
+td {
+    padding: 10px 8px;
+    border: 1px solid #e3e8ef;
+    text-align: right;
+}
+
+th {
+    background: #f5f8fc;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+td:first-child,
+th:first-child {
+    text-align: left;
+}
+
+tbody tr:nth-child(odd) {
+    background: #fff;
+}
+
+tbody tr:nth-child(even) {
+    background: #f9fbfd;
+}
+
+@media (max-width: 1024px) {
+    .loan-input-summary {
+        flex-direction: column;
+    }
+
+    .loan-chart-table {
+        grid-template-columns: 1fr;
+    }
+
+    .loan-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .loan-filters button {
+        width: 100%;
+    }
+}
